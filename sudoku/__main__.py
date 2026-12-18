@@ -1,1 +1,1 @@
-print("hello")
+from .cli import main
