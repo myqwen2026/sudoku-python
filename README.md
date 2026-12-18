@@ -106,6 +106,28 @@ Difficulty comes from the number of clues that remain: easy has 42 clues, medium
 python3 -m unittest discover -s tests -v
 ```
 
+GitHub Actions runs the same tests on Python 3.10 to 3.13 for every push
+and pull request.
+
+## Architecture
+
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the high-level and
+low-level design, with diagrams of the solve, generate and play flows.
+
+```mermaid
+flowchart LR
+    cli["sudoku.cli"] --> game["Game"]
+    cli --> solver["Solver"]
+    cli --> generator["Generator"]
+    game --> board["Board helpers"]
+    game --> solver
+    generator --> solver
+    solver --> board
+```
+
+The code has one-way layers: `cli -> game -> solver -> board`. The same
+core is used by the CLI and by library callers.
+
 ## Project layout
 
 ```
@@ -117,4 +139,8 @@ sudoku/
   cli.py        command-line interface
 tests/
   test_sudoku.py
+docs/
+  ARCHITECTURE.md   high-level and low-level design with diagrams
+.github/
+  workflows/ci.yml  unit tests on Python 3.10 to 3.13
 ```
